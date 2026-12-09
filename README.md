@@ -21,6 +21,15 @@ Files that come from another package, such as the `Stores~` folder of `noname-on
 ## Bundle signer
 Turn on `bundleSignerState` to create the signature file for Cafe Bazaar AAB builds. When the package is imported, every config with `bundleSignerState` on and an empty `bundleSignerJarFile` (or an old `Library/PackageCache/...` path) gets `Packages/noname-oneup-build-pipeline/Tools~/BundleSigner/bundlesigner-0.1.13.jar`, the jar in the package, written in the portable `Packages/...` form that works on every computer. Any other path you set is kept.
 
+## Build from the Terminal
+On import the package copies `Tools~/CommandLine/build.sh` to `Tools/Build/build.sh` in the project (never over an existing file; `OneUp/Build/Copy Command Line Build Script` does it by hand). Close this project in Unity (other projects can stay open), then run from the project folder:
+
+```
+./Tools/Build/build.sh [BuildType] [ExportTaker]
+```
+
+Defaults: `Dev_MyKet`, `CLI`. The script uses the Unity version of `ProjectSettings/ProjectVersion.txt` (installed by Unity Hub) and reads the build type's config in `BuildTypesConfig`: the config's build target (Android or iOS) is the target of the build, and the keystore and key alias passwords are asked, hidden, only when the config has a custom keystore. The passwords are passed to Unity through environment variables and never saved. Unity runs in batch mode with `CommandLineBuild.Build`, which builds like the Build window (current version, build number + 1, no profiling, no personal Addressables). The build stays in `Build/`; the Unity log is `Build/unity-build.log`. The script stops only when this project is open in Unity (a process holds its `Temp/UnityLockfile`). `ONEUP_BUILD_DRY_RUN=1` prints the config, target, password need, Unity path and whether the project is open, without building.
+
 ## Optional packages
 | Package | What it adds | Without it |
 |---|---|---|

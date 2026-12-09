@@ -21,6 +21,38 @@ public static class BuildPipelineConfigGenerator
         if (NeedsStoreConfigs(typesConfig))
             CreateStoreConfigs(BuildPipelinePaths.Folder, typesConfig);
         ApplyBundleSignerJarToProject();
+        CreateCommandLineScript(BuildPipelinePaths.CommandLineFolder);
+    }
+
+    [MenuItem("OneUp/Build/Copy Command Line Build Script", false, 21)]
+    public static void CopyCommandLineScript()
+    {
+        CreateCommandLineScript(BuildPipelinePaths.CommandLineFolder);
+    }
+
+    public static bool CreateCommandLineScript(string folder)
+    {
+        string path = Path.Combine(folder, "build.sh");
+        if (File.Exists(path))
+            return false;
+
+        string source = BuildPipelinePaths.Resolve(BuildPipelinePaths.CommandLineScript);
+        if (!File.Exists(source))
+            return false;
+
+        Directory.CreateDirectory(folder);
+        File.Copy(source, path);
+        MakeExecutable(path);
+        return true;
+    }
+
+    private static void MakeExecutable(string path)
+    {
+        if (Application.platform == RuntimePlatform.WindowsEditor)
+            return;
+
+        using System.Diagnostics.Process process = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("/bin/chmod", $"+x \"{path}\"") { UseShellExecute = false });
+        process.WaitForExit();
     }
 
     public static bool CreateGitIgnore(string folder)
