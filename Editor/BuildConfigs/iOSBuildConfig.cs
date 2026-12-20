@@ -7,7 +7,7 @@ public class iOSBuildConfig : BuildConfig
     public BuildOptions compressionMethod = BuildOptions.CompressWithLz4;
     public string signingTeamId;
 #if UNITY_IOS
-    public iOSBuildType runInXcodeType = iOSBuildType.Debug;
+    public XcodeBuildConfig runInXcodeType = XcodeBuildConfig.Debug;
 #endif
 
     [Header("iOS Paths")] [BuildPath(true)] public string buildPath = "";
