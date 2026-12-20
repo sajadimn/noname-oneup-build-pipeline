@@ -42,3 +42,7 @@ Install Google Play Games with `OneUp/Build/Install Google Play Games`. Its vers
 - `cleanBeeCache`: deletes `Library/Bee` before each build. Turn it off for faster builds.
 - `restoreFilesAfterBuild`: puts back the files, folders and Player Settings a build changes. The version and build number stay.
 - `restorePaths`: extra paths to restore, such as files an SDK rewrites during a build.
+
+## 1.3.1 Unity 6000.7 compatibility
+
+`iOSBuildType` and `EditorUserBuildSettings.iOSBuildConfigType` are errors on Unity 6000.7. The iOS config uses `XcodeBuildConfig` and `EditorUserBuildSettings.iOSXcodeBuildConfig`, which also exist on older versions, so one package version works on both. Debug and Release keep their serialized values.

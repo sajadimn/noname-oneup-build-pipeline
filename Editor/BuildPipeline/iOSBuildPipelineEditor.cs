@@ -28,7 +28,7 @@ public class iOSBuildPipelineEditor : ProjectBuildPipeline
         PlayerSettings.iOS.targetOSVersionString = iOSBuildConfig.targetMinimumIOSVersion.ToString();
         PlayerSettings.iOS.appleDeveloperTeamID = iOSBuildConfig.signingTeamId;
 #if UNITY_IOS
-        EditorUserBuildSettings.iOSBuildConfigType = iOSBuildConfig.runInXcodeType;
+        EditorUserBuildSettings.iOSXcodeBuildConfig = iOSBuildConfig.runInXcodeType;
 #endif
         base.SetPlayerSettings(_buildConfigData);
     }
