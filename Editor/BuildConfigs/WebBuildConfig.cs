@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
@@ -15,4 +16,12 @@ public class WebBuildConfig : BuildConfig
     public int maxTextureSize = 1024;
 
     [Header("Web Paths")] [BuildPath(true)] public string buildPath = "Build";
+
+    [Header("Web Files")] public List<string> removeFromBuild = new List<string>
+    {
+        "google-services*.json", "GoogleService-Info*.plist", "UnityServicesProjectConfiguration.json", "*.keystore", "*.jks", "*.p12", "*.pem"
+    };
+
+    [Header("Web Upload")] public string uploadTo = "";
+    public string webAddress = "";
 }

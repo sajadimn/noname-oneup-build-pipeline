@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 using UnityEditor;
 using UnityEditor.Build;
+using UnityEngine;
 
 public class WebBuildPipelineEditor : ProjectBuildPipeline
 {
@@ -48,6 +50,14 @@ public class WebBuildPipelineEditor : ProjectBuildPipeline
         if (_buildConfigData.buildConfig is WebBuildConfig config && config.template.StartsWith(ProjectTemplate))
             paths.Add(TemplatesFolder + config.template.Substring(ProjectTemplate.Length));
         return paths;
+    }
+
+    public override Task<bool> DoneBuildFile(BuildConfigData _buildConfigData, BuildPlayerOptions _buildOptions)
+    {
+        foreach (string file in WebBuildFiles.RemovePrivate(_buildOptions.locationPathName, webBuildConfig.removeFromBuild))
+            Debug.Log("WebBuildPipelineEditor - Kept out of the web build: " + Path.GetFileName(file));
+        WebBuildFiles.MarkAsNew(_buildOptions.locationPathName);
+        return Task.FromResult(true);
     }
 
     protected override string GetPathName(BuildConfigData _buildConfigData)

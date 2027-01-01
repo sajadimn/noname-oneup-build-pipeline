@@ -29,10 +29,19 @@ public static class CommandLineBuild
                 return;
             }
 
+            bool isUpload = Environment.GetEnvironmentVariable(WebUpload.UploadVariable) == "1";
+            if (isUpload && (!(buildConfig is WebBuildConfig web) || WebUpload.GetDestination(web).UploadTo == ""))
+            {
+                Debug.LogError("CommandLineBuild - Only a web build with a place to upload to can be uploaded");
+                return;
+            }
+
             Debug.Log($"CommandLineBuild - Building {buildTypeName} V{data.version} B{data.buildNumber}");
             BuildPipelineEditor.Init();
             bool success = await BuildPipelineEditor.Instance.Build(data);
             Debug.Log($"CommandLineBuild - Finished: {(success ? "success" : "failed")}");
+            if (success && isUpload)
+                success = (await WebUpload.Run((WebBuildConfig)buildConfig, BuildPipelineEditor.Instance.LastBuildPath)).Success;
             exitCode = success ? 0 : 1;
         }
         catch (Exception exception)

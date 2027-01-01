@@ -28,6 +28,11 @@
             "name": "com.google.play.games",
             "expression": "",
             "define": "ONEUP_GOOGLE_PLAY_GAMES"
+        },
+        {
+            "name": "com.unity.localization",
+            "expression": "",
+            "define": "ONEUP_LOCALIZATION"
         }
     ],
     "noEngineReferences": false

@@ -8,6 +8,7 @@ public static class BuildPipelinePaths
     public const string IosBuildConfig = Folder + "/iOSBuildConfig.asset";
     public const string GitIgnoreContent = "!/Market~/\n!/Market~/**\n";
     public const string CommandLineScript = "Packages/noname-oneup-build-pipeline/Tools~/CommandLine/build.sh";
+    public const string CommandLineUploadScript = "Packages/noname-oneup-build-pipeline/Tools~/CommandLine/upload.sh";
     public const string CommandLineFolder = "Tools/Build";
     public const string BundleSignerJar = "Packages/noname-oneup-build-pipeline/Tools~/BundleSigner/bundlesigner-0.1.13.jar";
 

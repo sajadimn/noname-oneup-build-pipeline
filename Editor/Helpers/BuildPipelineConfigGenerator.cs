@@ -32,11 +32,17 @@ public static class BuildPipelineConfigGenerator
 
     public static bool CreateCommandLineScript(string folder)
     {
-        string path = Path.Combine(folder, "build.sh");
+        bool created = CopyScript(BuildPipelinePaths.CommandLineScript, folder);
+        return CopyScript(BuildPipelinePaths.CommandLineUploadScript, folder) || created;
+    }
+
+    private static bool CopyScript(string script, string folder)
+    {
+        string path = Path.Combine(folder, Path.GetFileName(script));
         if (File.Exists(path))
             return false;
 
-        string source = BuildPipelinePaths.Resolve(BuildPipelinePaths.CommandLineScript);
+        string source = BuildPipelinePaths.Resolve(script);
         if (!File.Exists(source))
             return false;
 
