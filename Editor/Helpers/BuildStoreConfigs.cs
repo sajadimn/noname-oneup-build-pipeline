@@ -10,6 +10,8 @@ public static class BuildStoreConfigs
     public const BuildOptions IosCompression = BuildOptions.CompressWithLz4HC;
     public const BuildOptions IosDevelopCompression = BuildOptions.CompressWithLz4;
 
+    public const string BaleTemplate = "PROJECT:Bale";
+
     private const string Develop = "DEVELOP";
     private const string InGame = "IN_GAME";
     private const string CafeBazaar = "CAFE_BAZAAR";
@@ -17,6 +19,7 @@ public static class BuildStoreConfigs
     private const string GooglePlay = "GOOGLE_PLAY";
     private const string AppStore = "APP_STORE";
     private const string ZarinPal = "ZARIN_PAL";
+    private const string Bale = "BALE";
 
     public static readonly BuildStoreConfig[] All =
     {
@@ -33,6 +36,8 @@ public static class BuildStoreConfigs
         new BuildStoreConfig("AppStoreDevelop", BuildTypes.Dev_AppStore, ApkType.Xcode, true, new[] { AppStore, Develop }),
         new BuildStoreConfig("ZarinPalApk", BuildTypes.Apk_ZarinPal, ApkType.apk, false, new[] { ZarinPal }),
         new BuildStoreConfig("ZarinPalDevelop", BuildTypes.Dev_ZarinPal, ApkType.apk, true, new[] { ZarinPal, Develop }),
+        new BuildStoreConfig("BaleWeb", BuildTypes.Web_Bale, ApkType.Web, false, new[] { Bale }),
+        new BuildStoreConfig("BaleDevelop", BuildTypes.Dev_Bale, ApkType.Web, true, new[] { Bale, Develop }),
     };
 
     public static readonly BuildTypes[] MultiBuild =

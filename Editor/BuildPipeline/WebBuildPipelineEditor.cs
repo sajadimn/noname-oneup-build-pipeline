@@ -1,0 +1,50 @@
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.Build;
+
+public class WebBuildPipelineEditor : ProjectBuildPipeline
+{
+    private const string ProjectTemplate = "PROJECT:";
+    private const string TemplatesFolder = "Assets/WebGLTemplates/";
+
+    private WebBuildConfig webBuildConfig;
+
+    public override BuildPlayerOptions SetBuildOptions(BuildConfigData _buildConfigData)
+    {
+        buildOptions = new BuildPlayerOptions();
+        webBuildConfig = _buildConfigData?.buildConfig as WebBuildConfig;
+        if (webBuildConfig == null)
+            return buildOptions;
+
+        buildOptions.targetGroup = BuildTargetGroup.WebGL;
+        buildOptions.options = _buildConfigData.developmentBuildState ? BuildOptions.Development : BuildOptions.None;
+        base.SetBuildOptions(_buildConfigData);
+        return buildOptions;
+    }
+
+    protected override void SetPlayerSettings(BuildConfigData _buildConfigData)
+    {
+        PlayerSettings.WebGL.template = webBuildConfig.template;
+        PlayerSettings.WebGL.compressionFormat = webBuildConfig.compression;
+        PlayerSettings.WebGL.decompressionFallback = webBuildConfig.decompressionFallback;
+        PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.WebGL, webBuildConfig.stripping);
+        PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.WebGL,
+            webBuildConfig.optimizeForSize ? Il2CppCodeGeneration.OptimizeSize : Il2CppCodeGeneration.OptimizeSpeed);
+        EditorUserBuildSettings.webGLBuildSubtarget = webBuildConfig.textures;
+        base.SetPlayerSettings(_buildConfigData);
+    }
+
+    public override List<string> GetRequiredPaths(BuildConfigData _buildConfigData)
+    {
+        List<string> paths = base.GetRequiredPaths(_buildConfigData);
+        if (_buildConfigData.buildConfig is WebBuildConfig config && config.template.StartsWith(ProjectTemplate))
+            paths.Add(TemplatesFolder + config.template.Substring(ProjectTemplate.Length));
+        return paths;
+    }
+
+    protected override string GetPathName(BuildConfigData _buildConfigData)
+    {
+        string folder = string.IsNullOrEmpty(webBuildConfig.buildPath) ? "Build" : webBuildConfig.buildPath;
+        return $"{folder}/{webBuildConfig.projectName}_{webBuildConfig.buildType}_V{_buildConfigData.version}_B{_buildConfigData.buildNumber}";
+    }
+}

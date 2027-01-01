@@ -56,6 +56,7 @@ public enum ApkType
     apk = 0,
     aab = 1,
     Xcode = 2,
+    Web = 3,
 }
 
 public enum ProjectVersion
@@ -83,4 +84,6 @@ public enum BuildTypes
     Dev_AppStore = 10,
     Apk_ZarinPal = 11,
     Dev_ZarinPal = 12,
+    Web_Bale = 13,
+    Dev_Bale = 14,
 }

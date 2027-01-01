@@ -111,7 +111,7 @@ public static class BuildPipelineConfigGenerator
             BuildConfig config = AssetDatabase.LoadAssetAtPath<BuildConfig>(path);
             if (config == null)
             {
-                config = store.IsIos ? CreateIos(store) : CreateAndroid(store);
+                config = store.IsIos ? CreateIos(store) : store.IsWeb ? CreateWeb(store) : CreateAndroid(store);
                 AssetDatabase.CreateAsset(config, path);
             }
 
@@ -153,6 +153,14 @@ public static class BuildPipelineConfigGenerator
             ? BuildStoreConfigs.IosDevelopCompression
             : BuildStoreConfigs.IosCompression;
         config.signingTeamId = "";
+        return config;
+    }
+
+    private static WebBuildConfig CreateWeb(BuildStoreConfig store)
+    {
+        WebBuildConfig config = ScriptableObject.CreateInstance<WebBuildConfig>();
+        Apply(config, store, BuildTargetGroup.WebGL, BuildTarget.WebGL);
+        config.template = BuildStoreConfigs.BaleTemplate;
         return config;
     }
 
