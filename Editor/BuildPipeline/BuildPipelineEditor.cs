@@ -11,6 +11,8 @@ public class BuildPipelineEditor
     public static BuildPipelineEditor Instance;
     private int buildIndex;
 
+    public string LastBuildPath { get; private set; } = "";
+
     public static void Init()
     {
         if (Instance != null)
@@ -44,6 +46,9 @@ public class BuildPipelineEditor
             return false;
         }
 
+        if (!BuildChecks.CanBuild(buildConfigData.buildConfig))
+            return false;
+
         BuildTypesConfig typesConfig = AssetDatabase.LoadAssetAtPath<BuildTypesConfig>(BuildPipelinePaths.BuildTypesConfig);
         BuildFileBackup backup = new BuildFileBackup();
         BuildPlayerSettingsBackup settingsBackup = new BuildPlayerSettingsBackup();
@@ -72,6 +77,7 @@ public class BuildPipelineEditor
             if (platformState == false)
                 return false;
 
+            LastBuildPath = buildOptions.locationPathName;
             EditorUtility.RevealInFinder(buildOptions.locationPathName);
             return true;
         }

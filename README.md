@@ -58,3 +58,24 @@ New build types `Web_Bale` and `Dev_Bale` with a `WebBuildConfig`: page template
 Before a web build, every texture in `Assets` that has no web settings of its own gets them: at most `maxTextureSize` (1024), compressed (ASTC 6x6 with `textures` on ASTC). Android and iOS settings stay as they are. The web settings are saved in the texture's `.meta`, so only the first build and new textures take time. A texture you set up for the web yourself is never changed; readable textures, HDR files, `Editor` folders and `Assets/Plugins` are left alone. Turn off `shrinkTextures` to skip this.
 
 `startScene` is opened first in web builds when the file exists, without adding it to other builds. It fits the web start scene of [noname-oneup-localization](https://github.com/sajadimn/noname-oneup-localization) 1.1.0.
+
+## 1.6.0 Web builds: check, clean and upload
+
+**Check.** The web build config has a **Check** button, and every web build runs the same check first. It stops on what can't work (no scenes, a scene that does not exist) and warns about the rest: a missing web start scene, and game code that does not work on the web (`Task.Delay`, `Task.Run`, threads, `WaitForCompletion`). Only code that really goes into the web build is read, so code inside `#if !UNITY_WEBGL` is not reported. Another package or your own editor script adds checks with `BuildChecks.Add(config => problems)`.
+
+**Private files.** Files in `removeFromBuild` (Firebase and Unity service settings, keystores, certificates) are deleted from the finished web build, never from the project. A game that starts Unity Gaming Services on the web needs `UnityServicesProjectConfiguration.json`: take it out of the list.
+
+**Never an old build.** Every file the page loads gets the build's own mark, so a browser that kept the last build loads the new one. `StreamingAssets` gets the mark in its folder name; the page passes it to Unity, so `Application.streamingAssetsPath` stays right. A page of your own gets this when it has `streamingAssetsUrl: "StreamingAssets"`.
+
+**Upload.** Enter `uploadTo` and `webAddress` in the config, then press **Build And Upload** or **Upload The Last Build**, or with the project closed:
+
+```
+./Tools/Build/upload.sh [BuildType] [ExportTaker]
+```
+
+| `uploadTo` | How |
+|---|---|
+| a git repository, such as `https://github.com/me/my-page.git` (GitHub Pages) | Commits and pushes the build. Use an empty repository only for this: one that holds something else is refused. Every upload stays in its history, so start a new repository when it gets big |
+| `user@host:/folder`, or a folder on this computer | `rsync` over SSH (macOS and Linux). The page is sent last, so players never get half a build. Older builds stay on the host until you delete them |
+
+It uses the git or SSH sign-in this computer already has, and never asks for a password. Afterwards it waits up to 5 minutes for the new page at `webAddress`, compares every file with the build, and fails when something is missing or the host forbids opening the page inside another one (`X-Frame-Options`).
