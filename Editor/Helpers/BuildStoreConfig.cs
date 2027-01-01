@@ -8,6 +8,7 @@ public class BuildStoreConfig
     public readonly bool bundleSignerState;
 
     public bool IsIos => exportType == ApkType.Xcode;
+    public bool IsWeb => exportType == ApkType.Web;
 
     public BuildStoreConfig(string name, BuildTypes buildType, ApkType exportType, bool isDevelopVersion,
         string[] extraScriptingDefines, bool bundleSignerState = false)

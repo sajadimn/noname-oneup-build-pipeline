@@ -12,6 +12,12 @@ public class BuildPlayerSettingsBackup
     private AndroidSdkVersions minSdkVersion;
     private AndroidSdkVersions targetSdkVersion;
     private bool useCustomKeystore;
+    private WebGLCompressionFormat webCompression;
+    private bool webDecompressionFallback;
+    private string webTemplate;
+    private ManagedStrippingLevel webStripping;
+    private Il2CppCodeGeneration webCodeGeneration;
+    private WebGLTextureSubtarget webTextures;
     private bool saved;
 
     public void Save()
@@ -25,6 +31,12 @@ public class BuildPlayerSettingsBackup
         minSdkVersion = PlayerSettings.Android.minSdkVersion;
         targetSdkVersion = PlayerSettings.Android.targetSdkVersion;
         useCustomKeystore = PlayerSettings.Android.useCustomKeystore;
+        webCompression = PlayerSettings.WebGL.compressionFormat;
+        webDecompressionFallback = PlayerSettings.WebGL.decompressionFallback;
+        webTemplate = PlayerSettings.WebGL.template;
+        webStripping = PlayerSettings.GetManagedStrippingLevel(NamedBuildTarget.WebGL);
+        webCodeGeneration = PlayerSettings.GetIl2CppCodeGeneration(NamedBuildTarget.WebGL);
+        webTextures = EditorUserBuildSettings.webGLBuildSubtarget;
         saved = true;
     }
 
@@ -42,6 +54,12 @@ public class BuildPlayerSettingsBackup
         PlayerSettings.Android.minSdkVersion = minSdkVersion;
         PlayerSettings.Android.targetSdkVersion = targetSdkVersion;
         PlayerSettings.Android.useCustomKeystore = useCustomKeystore;
+        PlayerSettings.WebGL.compressionFormat = webCompression;
+        PlayerSettings.WebGL.decompressionFallback = webDecompressionFallback;
+        PlayerSettings.WebGL.template = webTemplate;
+        PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.WebGL, webStripping);
+        PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.WebGL, webCodeGeneration);
+        EditorUserBuildSettings.webGLBuildSubtarget = webTextures;
         AssetDatabase.SaveAssets();
         saved = false;
     }

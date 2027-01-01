@@ -42,6 +42,7 @@ CONFIG="${META%.meta}"
 case "$(sed -n -E 's/^  buildTarget: ([0-9]+).*/\1/p' "$CONFIG" | head -1)" in
   13) TARGET="Android" ;;
   9) TARGET="iOS" ;;
+  20) TARGET="WebGL" ;;
   *) fail "Unsupported build target in $CONFIG" ;;
 esac
 
@@ -96,7 +97,7 @@ if [ $RESULT -ne 0 ]; then
   exit $RESULT
 fi
 
-OUTPUT="$(find "$PROJECT/Build" -maxdepth 2 \( -name "*.apk" -o -name "*.aab" -o -name "*.xcodeproj" \) -newer "$MARKER" 2>/dev/null | head -1)"
+OUTPUT="$(find "$PROJECT/Build" -maxdepth 2 \( -name "*.apk" -o -name "*.aab" -o -name "*.xcodeproj" -o -name "index.html" \) -newer "$MARKER" 2>/dev/null | head -1)"
 rm -f "$MARKER"
 if [ -z "$OUTPUT" ]; then
   echo "Build finished. Output is in $PROJECT/Build"

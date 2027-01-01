@@ -95,6 +95,7 @@ public class BuildNumberEditor : IPreprocessBuildWithReport
                 buildNumber = PlayerSettings.iOS.buildNumber;
                 break;
             case BuildTarget.Android:
+            case BuildTarget.WebGL:
                 buildNumber = PlayerSettings.Android.bundleVersionCode.ToString();
                 break;
             case BuildTarget.PS4:

@@ -19,6 +19,9 @@ public abstract class ProjectBuildPipeline
             case BuildTarget.iOS:
                 ProjectBuildPipeline.Instance = new iOSBuildPipelineEditor();
                 break;
+            case BuildTarget.WebGL:
+                ProjectBuildPipeline.Instance = new WebBuildPipelineEditor();
+                break;
         }
     }
 

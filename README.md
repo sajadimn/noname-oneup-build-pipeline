@@ -2,10 +2,10 @@ Build Pipeline Unity Package
 ===
 
 ## Description
-This package contains a build window and per-store build configs for Android and iOS. Keys, keystores and game values stay in your project, never in this package.
+This package contains a build window and per-store build configs for Android, iOS and web. Keys, keystores and game values stay in your project, never in this package.
 
 ## How to use
-1. Add this package. It creates `BuildTypesConfig` in `Assets/Settings/BuildPipeline`. When `BuildTypesConfig` has no build types yet, it also creates one config per store and adds them to it: `InGame`, `CafeBazaarApk`, `CafeBazaarAAB`, `CafeBazaarDevelop`, `MyKetApk`, `MyKetDevelop`, `GooglePlayApk`, `GooglePlayAAB`, `GooglePlayDevelop`, `ZarinPalApk`, `ZarinPalDevelop`, `AppStore`, `AppStoreDevelop`.
+1. Add this package. It creates `BuildTypesConfig` in `Assets/Settings/BuildPipeline`. When `BuildTypesConfig` has no build types yet, it also creates one config per store and adds them to it: `InGame`, `CafeBazaarApk`, `CafeBazaarAAB`, `CafeBazaarDevelop`, `MyKetApk`, `MyKetDevelop`, `GooglePlayApk`, `GooglePlayAAB`, `GooglePlayDevelop`, `ZarinPalApk`, `ZarinPalDevelop`, `AppStore`, `AppStoreDevelop`, `BaleWeb`, `BaleDevelop`.
 2. Fill your game's values in each config: project, company, product and package name, and, when the game needs them, manifest, market files, Firebase, keystore and Google Play Games. Store values are already set: build type, apk/aab/Xcode, Develop flag, store defines (`CAFE_BAZAAR`, `MY_KET`, `GOOGLE_PLAY`, `ZARIN_PAL`, `IN_GAME`, `APP_STORE`, plus `DEVELOP`), SDK, IL2CPP, ARMv7 + ARM64, iOS 12, and the bundle signer for Cafe Bazaar AAB. Scenes come from the enabled scenes in Build Settings when a config is created.
 3. Open `OneUp/Build/Build Setting` and build.
 
@@ -28,7 +28,7 @@ On import the package copies `Tools~/CommandLine/build.sh` to `Tools/Build/build
 ./Tools/Build/build.sh [BuildType] [ExportTaker]
 ```
 
-Defaults: `Dev_MyKet`, `CLI`. The script uses the Unity version of `ProjectSettings/ProjectVersion.txt` (installed by Unity Hub) and reads the build type's config in `BuildTypesConfig`: the config's build target (Android or iOS) is the target of the build, and the keystore and key alias passwords are asked, hidden, only when the config has a custom keystore. The passwords are passed to Unity through environment variables and never saved. Unity runs in batch mode with `CommandLineBuild.Build`, which builds like the Build window (current version, build number + 1, no profiling, no personal Addressables). The build stays in `Build/`; the Unity log is `Build/unity-build.log`. The script stops only when this project is open in Unity (a process holds its `Temp/UnityLockfile`). `ONEUP_BUILD_DRY_RUN=1` prints the config, target, password need, Unity path and whether the project is open, without building.
+Defaults: `Dev_MyKet`, `CLI`. The script uses the Unity version of `ProjectSettings/ProjectVersion.txt` (installed by Unity Hub) and reads the build type's config in `BuildTypesConfig`: the config's build target (Android, iOS or web) is the target of the build, and the keystore and key alias passwords are asked, hidden, only when the config has a custom keystore. The passwords are passed to Unity through environment variables and never saved. Unity runs in batch mode with `CommandLineBuild.Build`, which builds like the Build window (current version, build number + 1, no profiling, no personal Addressables). The build stays in `Build/`; the Unity log is `Build/unity-build.log`. The script stops only when this project is open in Unity (a process holds its `Temp/UnityLockfile`). `ONEUP_BUILD_DRY_RUN=1` prints the config, target, password need, Unity path and whether the project is open, without building.
 
 ## Optional packages
 | Package | What it adds | Without it |
@@ -46,3 +46,9 @@ Install Google Play Games with `OneUp/Build/Install Google Play Games`. Its vers
 ## 1.3.1 Unity 6000.7 compatibility
 
 `iOSBuildType` and `EditorUserBuildSettings.iOSBuildConfigType` are errors on Unity 6000.7. The iOS config uses `XcodeBuildConfig` and `EditorUserBuildSettings.iOSXcodeBuildConfig`, which also exist on older versions, so one package version works on both. Debug and Release keep their serialized values.
+
+## 1.4.0 Web builds for Bale
+
+New build types `Web_Bale` and `Dev_Bale` with a `WebBuildConfig`: page template, compression, decompression fallback, texture format, code stripping and size optimization. The player settings they change are put back after the build. They use the web page of [noname-oneup-bale](https://github.com/sajadimn/noname-oneup-bale) and the `BALE` define; a project that already has build configs gets them with `OneUp/Build/Create Store Build Configs`. The build is a folder in `Build/`, and its number follows the Android build number without changing it.
+
+`decompressionFallback` is on, so the build runs on any web hosting. When your host sends `Content-Encoding: br` for the `.br` files, turn it off: the game then starts faster.
