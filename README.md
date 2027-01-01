@@ -52,3 +52,9 @@ Install Google Play Games with `OneUp/Build/Install Google Play Games`. Its vers
 New build types `Web_Bale` and `Dev_Bale` with a `WebBuildConfig`: page template, compression, decompression fallback, texture format, code stripping and size optimization. The player settings they change are put back after the build. They use the web page of [noname-oneup-bale](https://github.com/sajadimn/noname-oneup-bale) and the `BALE` define; a project that already has build configs gets them with `OneUp/Build/Create Store Build Configs`. The build is a folder in `Build/`, and its number follows the Android build number without changing it.
 
 `decompressionFallback` is on, so the build runs on any web hosting. When your host sends `Content-Encoding: br` for the `.br` files, turn it off: the game then starts faster.
+
+## 1.5.0 Smaller web builds and a start scene
+
+Before a web build, every texture in `Assets` that has no web settings of its own gets them: at most `maxTextureSize` (1024), compressed (ASTC 6x6 with `textures` on ASTC). Android and iOS settings stay as they are. The web settings are saved in the texture's `.meta`, so only the first build and new textures take time. A texture you set up for the web yourself is never changed; readable textures, HDR files, `Editor` folders and `Assets/Plugins` are left alone. Turn off `shrinkTextures` to skip this.
+
+`startScene` is opened first in web builds when the file exists, without adding it to other builds. It fits the web start scene of [noname-oneup-localization](https://github.com/sajadimn/noname-oneup-localization) 1.1.0.

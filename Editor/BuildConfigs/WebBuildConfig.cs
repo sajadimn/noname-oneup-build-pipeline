@@ -9,6 +9,10 @@ public class WebBuildConfig : BuildConfig
     public WebGLTextureSubtarget textures = WebGLTextureSubtarget.ASTC;
     public ManagedStrippingLevel stripping = ManagedStrippingLevel.Medium;
     public bool optimizeForSize = true;
+    public string startScene = "Assets/Scenes/WebStart.unity";
+
+    [Header("Web Textures")] public bool shrinkTextures = true;
+    public int maxTextureSize = 1024;
 
     [Header("Web Paths")] [BuildPath(true)] public string buildPath = "Build";
 }
