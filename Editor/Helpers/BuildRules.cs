@@ -26,6 +26,14 @@ public static class BuildRules
         return int.TryParse(text, out int number) ? number : 0;
     }
 
+    public static string[] AddStartScene(string[] scenes, string startScene, Func<string, bool> exists)
+    {
+        if (string.IsNullOrEmpty(startScene) || scenes.Contains(startScene) || !exists(startScene))
+            return scenes;
+
+        return new[] { startScene }.Concat(scenes).ToArray();
+    }
+
     public static List<string> FindMissing(IEnumerable<string> paths, Func<string, bool> exists)
     {
         return paths.Where(path => !exists(path)).ToList();

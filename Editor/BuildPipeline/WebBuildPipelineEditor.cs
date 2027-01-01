@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using UnityEditor;
 using UnityEditor.Build;
 
@@ -19,6 +20,7 @@ public class WebBuildPipelineEditor : ProjectBuildPipeline
         buildOptions.targetGroup = BuildTargetGroup.WebGL;
         buildOptions.options = _buildConfigData.developmentBuildState ? BuildOptions.Development : BuildOptions.None;
         base.SetBuildOptions(_buildConfigData);
+        buildOptions.scenes = BuildRules.AddStartScene(webBuildConfig.scenes, webBuildConfig.startScene, File.Exists);
         return buildOptions;
     }
 
@@ -32,6 +34,12 @@ public class WebBuildPipelineEditor : ProjectBuildPipeline
             webBuildConfig.optimizeForSize ? Il2CppCodeGeneration.OptimizeSize : Il2CppCodeGeneration.OptimizeSpeed);
         EditorUserBuildSettings.webGLBuildSubtarget = webBuildConfig.textures;
         base.SetPlayerSettings(_buildConfigData);
+    }
+
+    protected override void SetBuildConfigs(BuildConfigData _buildConfigData)
+    {
+        base.SetBuildConfigs(_buildConfigData);
+        WebTextures.Shrink(webBuildConfig);
     }
 
     public override List<string> GetRequiredPaths(BuildConfigData _buildConfigData)
